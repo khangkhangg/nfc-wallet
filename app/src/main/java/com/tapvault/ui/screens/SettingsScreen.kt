@@ -120,7 +120,7 @@ fun SettingsScreen() {
 
         Spacer(Modifier.height(12.dp))
         Text(
-            "TapVault · on-device · 13.56 MHz NFC only",
+            "NFCVault · on-device · 13.56 MHz NFC only",
             color = Tv.TextFaint, fontSize = 11.sp, modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(120.dp))

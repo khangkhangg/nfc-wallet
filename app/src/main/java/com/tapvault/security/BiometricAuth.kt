@@ -16,7 +16,7 @@ object BiometricAuth {
 
     fun authenticate(
         activity: FragmentActivity,
-        title: String = "Unlock TapVault",
+        title: String = "Unlock NFCVault",
         subtitle: String = "Confirm it's you to open your vault",
         onSuccess: () -> Unit,
         onError: (String) -> Unit = {}

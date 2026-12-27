@@ -41,7 +41,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.tapvault.ui.components.AuroraBackground
+import com.tapvault.ui.components.AppBackground
 import com.tapvault.ui.screens.CloneScreen
 import com.tapvault.ui.screens.DetailScreen
 import com.tapvault.ui.screens.EmulateScreen
@@ -61,7 +61,7 @@ fun TapVaultRoot(nfcAvailable: Boolean, nfcEnabled: Boolean) {
     val showBar = route in setOf("vault", "emulate", "tools", "settings")
 
     Box(Modifier.fillMaxSize()) {
-        AuroraBackground(Modifier.fillMaxSize())
+        AppBackground(Modifier.fillMaxSize())
 
         NavHost(nav, startDestination = "vault", modifier = Modifier.fillMaxSize()) {
             composable("vault") {
@@ -123,9 +123,9 @@ private fun BottomBar(
             Modifier
                 .fillMaxWidth()
                 .height(58.dp)
-                .clip(RoundedCornerShape(22.dp))
-                .background(Tv.Glass)
-                .border(1.dp, Tv.Stroke, RoundedCornerShape(22.dp))
+                .clip(RoundedCornerShape(18.dp))
+                .background(Tv.Surface)
+                .border(1.dp, Tv.Stroke, RoundedCornerShape(18.dp))
                 .padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceAround

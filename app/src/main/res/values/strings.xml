@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">TapVault</string>
-    <string name="hce_description">TapVault emulates a saved NFC tag.</string>
+    <string name="app_name">NFCVault</string>
+    <string name="hce_description">NFCVault emulates a saved NFC tag.</string>
     <string name="hce_aid_group">NDEF Type-4 tag emulation</string>
 </resources>

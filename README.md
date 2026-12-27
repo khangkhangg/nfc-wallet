@@ -1,6 +1,6 @@
-# TapVault
+# NFCVault
 
-A frosted-glass **NFC card manager** for Android. Read, store, clone-to-blank-tag, and
+A slick, monochrome **NFC card manager** for Android. Read, store, clone-to-blank-tag, and
 emulate the 13.56 MHz cards your phone can actually handle — with every card honestly
 labelled by what's possible. On-device, encrypted, no cloud.
 
@@ -63,10 +63,10 @@ app/src/main/java/com/tapvault/
 │   └── repo/CardRepository.kt
 └── ui/
     ├── theme/                # Tv palette, Material3 theme
-    ├── components/           # Aurora, Glass kit, NfcCardFace
+    ├── components/           # AppBackground, surface kit, NfcCardFace
     ├── vm/                   # Vault / Scan / Clone view models
     ├── screens/              # Vault, Scan, Detail, Clone, Emulate, Tools, Settings
-    └── TapVaultRoot.kt       # nav + glass bottom bar
+    └── TapVaultRoot.kt       # nav + floating bottom bar
 ```
 
 ---
@@ -74,7 +74,7 @@ app/src/main/java/com/tapvault/
 ## Feature checklist
 
 **Phase 0 — Foundation**
-- [x] Gradle/Compose/KSP scaffold, glass theme, aurora background
+- [x] Gradle/Compose/KSP scaffold, monochrome theme, static backdrop
 - [x] Bottom-nav shell + scan FAB
 
 **Phase 1 — Read**

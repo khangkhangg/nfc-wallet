@@ -2,31 +2,43 @@ package com.tapvault.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-/** Central palette for TapVault, mirroring the glassmorphism mockup. */
+/**
+ * NFCVault palette — monochrome first.
+ *
+ * The app is deliberately black and white. Colour is reserved for meaning:
+ * the three capability states (emulate / clone / read-only) and the status
+ * signals that share them. Everything structural is a neutral grey.
+ */
 object Tv {
-    val Bg = Color(0xFF070B1A)
-    val BgElevated = Color(0xFF141A35)
+    // Base surfaces — neutral near-black, no blue tint.
+    val Bg = Color(0xFF0A0A0B)
+    val BgElevated = Color(0xFF151517)
 
-    val Accent = Color(0xFF7C8BFF)
-    val Accent2 = Color(0xFF35E6D0)
+    // Flat card / control fills, stacked by elevation.
+    val Surface = Color(0xFF141416)
+    val SurfaceStrong = Color(0xFF1C1C1F)
 
-    val Warn = Color(0xFFFFB35C)
-    val Ok = Color(0xFF46E3A0)
-    val Bad = Color(0xFFFF6B8B)
+    // Back-compat aliases: existing screens pass these as fills.
+    val Glass = Surface
+    val GlassStrong = SurfaceStrong
 
-    val Text = Color(0xFFF4F6FF)
-    val TextDim = Color(0xB3F4F6FF)   // 70%
-    val TextFaint = Color(0x66F4F6FF) // 40%
+    // Hairline strokes — white at low alpha so they sit on any surface.
+    val Stroke = Color(0x1FFFFFFF)      // ~12%
+    val StrokeSoft = Color(0x12FFFFFF)  // ~7%
 
-    // Glass surfaces
-    val Glass = Color(0x17FFFFFF)        // ~9%
-    val GlassStrong = Color(0x24FFFFFF)  // ~14%
-    val Stroke = Color(0x2EFFFFFF)       // ~18%
-    val StrokeSoft = Color(0x1AFFFFFF)   // ~10%
+    // Type — neutral greys, high contrast at the top of the scale.
+    val Text = Color(0xFFFAFAFA)
+    val TextDim = Color(0xFFA1A1A6)
+    val TextFaint = Color(0xFF6B6B70)
 
-    // Aurora blobs
-    val Blob1 = Color(0xFF5B3CFF)
-    val Blob2 = Color(0xFF00C2FF)
-    val Blob3 = Color(0xFFFF3D9A)
-    val Blob4 = Color(0xFF17E6B0)
+    // The "accent" is white. Accent2 is a hair of silver so gradients read
+    // as a brushed-metal sheen rather than a flat fill.
+    val Accent = Color(0xFFFAFAFA)
+    val Accent2 = Color(0xFFCFCFD4)
+
+    // Meaning-carrying colour. These three map 1:1 to card capabilities and
+    // to the status signals (NFC on/off, success/failure) that reuse them.
+    val Ok = Color(0xFF46D98A)    // emulate — go
+    val Warn = Color(0xFFE6B23C)  // clone — caution
+    val Bad = Color(0xFFF06A6A)   // read-only / error — stop
 }

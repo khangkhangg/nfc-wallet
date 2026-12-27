@@ -39,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -167,10 +166,10 @@ private fun FoundView(vm: ScanViewModel, card: com.tapvault.data.model.Card, onS
             CardColor.entries.forEach { c ->
                 Box(
                     Modifier.size(34.dp).clip(CircleShape)
-                        .background(Brush.linearGradient(listOf(c.start, c.end)))
+                        .background(c.accent)
                         .border(
-                            width = if (c == color) 2.5.dp else 0.dp,
-                            color = Color.White, shape = CircleShape
+                            width = if (c == color) 2.dp else 1.dp,
+                            color = if (c == color) Tv.Text else Tv.StrokeSoft, shape = CircleShape
                         )
                         .clickable { color = c }
                 )
