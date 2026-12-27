@@ -89,7 +89,7 @@ fun TapVaultRoot(nfcAvailable: Boolean, nfcEnabled: Boolean) {
                 val id = entry.arguments?.getString("id")?.toLongOrNull() ?: -1L
                 CloneScreen(id = id, vaultVm = vaultVm, onClose = { nav.popBackStack() })
             }
-            composable("emulate") { EmulateScreen(vaultVm = vaultVm) }
+            composable("emulate") { EmulateScreen(vaultVm = vaultVm, onScan = { nav.navigate("scan") }) }
             composable("tools") { ToolsScreen(nfcEnabled = nfcEnabled && nfcAvailable) }
             composable("settings") { SettingsScreen() }
         }
