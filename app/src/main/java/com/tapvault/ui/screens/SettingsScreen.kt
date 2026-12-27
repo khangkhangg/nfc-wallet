@@ -86,7 +86,7 @@ fun SettingsScreen() {
         Spacer(Modifier.height(14.dp))
 
         status?.let {
-            GlassCard(fill = Tv.Accent2.copy(alpha = 0.14f), modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+            GlassCard(fill = Tv.Signal.copy(alpha = 0.12f), modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
                 Text(it, color = Tv.Text, fontSize = 12.5.sp)
             }
         }
@@ -120,7 +120,7 @@ fun SettingsScreen() {
 
         Spacer(Modifier.height(12.dp))
         Text(
-            "TapVault · on-device · 13.56 MHz NFC only",
+            "NFCVault · on-device · 13.56 MHz NFC only",
             color = Tv.TextFaint, fontSize = 11.sp, modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(120.dp))
@@ -171,19 +171,19 @@ private fun PasswordDialog(
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Tv.Accent,
+                    focusedBorderColor = Tv.Signal,
                     unfocusedBorderColor = Tv.Stroke,
-                    focusedLabelColor = Tv.Accent,
+                    focusedLabelColor = Tv.Signal,
                     unfocusedLabelColor = Tv.TextFaint,
                     focusedTextColor = Tv.Text,
                     unfocusedTextColor = Tv.Text,
-                    cursorColor = Tv.Accent2
+                    cursorColor = Tv.Signal
                 )
             )
         },
         confirmButton = {
             TextButton(onClick = { if (pw.length >= 4) onConfirm(pw) }) {
-                Text(confirmLabel, color = Tv.Accent2)
+                Text(confirmLabel, color = Tv.Signal)
             }
         },
         dismissButton = {
@@ -214,12 +214,12 @@ private fun SettingRow(
                     checked = toggle, onCheckedChange = onToggle,
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = Tv.Bg,
-                        checkedTrackColor = Tv.Accent,
+                        checkedTrackColor = Tv.Signal,
                         uncheckedTrackColor = Tv.Glass,
                         uncheckedBorderColor = Tv.Stroke
                     )
                 )
-                trailingText != null -> Text(trailingText, color = Tv.Accent2, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                trailingText != null -> Text(trailingText, color = Tv.Signal, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }

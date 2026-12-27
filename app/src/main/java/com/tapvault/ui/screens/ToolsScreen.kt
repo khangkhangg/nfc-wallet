@@ -51,7 +51,7 @@ fun ToolsScreen(nfcEnabled: Boolean) {
         Spacer(Modifier.height(12.dp))
 
         InfoCard(
-            "What TapVault can do on a phone",
+            "What NFCVault can do on a phone",
             listOf(
                 "Read UID, NDEF and MIFARE Classic sectors (with known keys)",
                 "Clone readable cards onto blank/magic 13.56 MHz tags",

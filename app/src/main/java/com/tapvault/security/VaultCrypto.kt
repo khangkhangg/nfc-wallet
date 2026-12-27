@@ -39,7 +39,7 @@ object VaultCrypto {
     fun decrypt(blob: ByteArray, password: CharArray): ByteArray {
         val header = MAGIC.size + SALT_LEN + IV_LEN
         if (blob.size <= header || !blob.copyOfRange(0, MAGIC.size).contentEquals(MAGIC)) {
-            throw BadPasswordException("This file isn't a TapVault backup.")
+            throw BadPasswordException("This file isn't an NFCVault backup.")
         }
         val salt = blob.copyOfRange(MAGIC.size, MAGIC.size + SALT_LEN)
         val iv = blob.copyOfRange(MAGIC.size + SALT_LEN, header)

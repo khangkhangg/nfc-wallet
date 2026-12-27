@@ -19,14 +19,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.tapvault.ui.components.AuroraBackground
+import com.tapvault.ui.components.AppBackground
 import com.tapvault.ui.components.PrimaryButton
 import com.tapvault.ui.theme.Tv
 
 @Composable
 fun LockScreen(onUnlock: () -> Unit) {
     Box(Modifier.fillMaxSize()) {
-        AuroraBackground(Modifier.fillMaxSize())
+        AppBackground(Modifier.fillMaxSize())
         Column(
             Modifier.fillMaxSize().padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -34,7 +34,7 @@ fun LockScreen(onUnlock: () -> Unit) {
         ) {
             Icon(Icons.Filled.Lock, null, tint = Tv.Accent, modifier = Modifier.size(72.dp))
             Spacer(Modifier.height(18.dp))
-            Text("TapVault is locked", color = Tv.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text("NFCVault is locked", color = Tv.Text, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             Text(
                 "Your encrypted vault is protected by biometric unlock.",

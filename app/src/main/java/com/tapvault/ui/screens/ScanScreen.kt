@@ -39,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -96,7 +95,7 @@ private fun ScanningView() {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(190.dp)) {
             Box(
                 Modifier.size(180.dp).scale(p).clip(CircleShape)
-                    .border(1.5.dp, Tv.Accent.copy(alpha = a), CircleShape)
+                    .border(1.5.dp, Tv.Signal.copy(alpha = a), CircleShape)
             )
             Box(
                 Modifier.size(92.dp).clip(CircleShape)
@@ -151,13 +150,13 @@ private fun FoundView(vm: ScanViewModel, card: com.tapvault.data.model.Card, onS
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Tv.Accent,
+                focusedBorderColor = Tv.Signal,
                 unfocusedBorderColor = Tv.Stroke,
-                focusedLabelColor = Tv.Accent,
+                focusedLabelColor = Tv.Signal,
                 unfocusedLabelColor = Tv.TextFaint,
                 focusedTextColor = Tv.Text,
                 unfocusedTextColor = Tv.Text,
-                cursorColor = Tv.Accent2
+                cursorColor = Tv.Signal
             )
         )
         Spacer(Modifier.height(14.dp))
@@ -167,10 +166,10 @@ private fun FoundView(vm: ScanViewModel, card: com.tapvault.data.model.Card, onS
             CardColor.entries.forEach { c ->
                 Box(
                     Modifier.size(34.dp).clip(CircleShape)
-                        .background(Brush.linearGradient(listOf(c.start, c.end)))
+                        .background(c.accent)
                         .border(
-                            width = if (c == color) 2.5.dp else 0.dp,
-                            color = Color.White, shape = CircleShape
+                            width = if (c == color) 2.dp else 1.dp,
+                            color = if (c == color) Tv.Text else Tv.StrokeSoft, shape = CircleShape
                         )
                         .clickable { color = c }
                 )
