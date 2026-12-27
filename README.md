@@ -4,9 +4,6 @@ A frosted-glass **NFC card manager** for Android. Read, store, clone-to-blank-ta
 emulate the 13.56 MHz cards your phone can actually handle — with every card honestly
 labelled by what's possible. On-device, encrypted, no cloud.
 
-> **Design:** glassmorphism, aurora background. See `../nfc-wallet-mockup.html` for the
-> visual reference this UI is built from.
-
 ---
 
 ## ⚠️ What a phone can and can't do (please read)
