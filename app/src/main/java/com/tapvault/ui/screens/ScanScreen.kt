@@ -95,7 +95,7 @@ private fun ScanningView() {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(190.dp)) {
             Box(
                 Modifier.size(180.dp).scale(p).clip(CircleShape)
-                    .border(1.5.dp, Tv.Accent.copy(alpha = a), CircleShape)
+                    .border(1.5.dp, Tv.Signal.copy(alpha = a), CircleShape)
             )
             Box(
                 Modifier.size(92.dp).clip(CircleShape)
@@ -150,13 +150,13 @@ private fun FoundView(vm: ScanViewModel, card: com.tapvault.data.model.Card, onS
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Tv.Accent,
+                focusedBorderColor = Tv.Signal,
                 unfocusedBorderColor = Tv.Stroke,
-                focusedLabelColor = Tv.Accent,
+                focusedLabelColor = Tv.Signal,
                 unfocusedLabelColor = Tv.TextFaint,
                 focusedTextColor = Tv.Text,
                 unfocusedTextColor = Tv.Text,
-                cursorColor = Tv.Accent2
+                cursorColor = Tv.Signal
             )
         )
         Spacer(Modifier.height(14.dp))

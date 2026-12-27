@@ -41,4 +41,9 @@ object Tv {
     val Ok = Color(0xFF46D98A)    // emulate — go
     val Warn = Color(0xFFE6B23C)  // clone — caution
     val Bad = Color(0xFFF06A6A)   // read-only / error — stop
+
+    // A single interactive highlight — a "live NFC signal" cyan. Used only on
+    // active / selected controls (current tab, a selection, a scan in progress,
+    // an enabled toggle), never as decoration. This is the one brand accent.
+    val Signal = Color(0xFF30B9D1)
 }

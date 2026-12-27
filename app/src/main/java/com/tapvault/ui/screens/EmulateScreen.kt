@@ -98,7 +98,7 @@ fun EmulateScreen(vaultVm: VaultViewModel) {
                     Modifier
                         .width(220.dp)
                         .clip(androidx.compose.foundation.shape.RoundedCornerShape(18.dp))
-                        .let { if (c == selected) it.border(2.dp, Tv.Accent2, androidx.compose.foundation.shape.RoundedCornerShape(18.dp)) else it }
+                        .let { if (c == selected) it.border(2.dp, Tv.Signal, androidx.compose.foundation.shape.RoundedCornerShape(18.dp)) else it }
                         .clickable { selected = c }
                 ) {
                     NfcCardFace(card = c)

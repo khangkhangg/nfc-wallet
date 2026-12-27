@@ -77,7 +77,7 @@ fun CloneScreen(id: Long, vaultVm: com.tapvault.ui.vm.VaultViewModel, onClose: (
 @Composable
 private fun Waiting() {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Icon(Icons.Filled.Contactless, null, tint = Tv.Accent, modifier = Modifier.size(80.dp))
+        Icon(Icons.Filled.Contactless, null, tint = Tv.Signal, modifier = Modifier.size(80.dp))
         Spacer(Modifier.height(16.dp))
         Text("Hold a blank tag to the phone", color = Tv.Text, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(6.dp))
@@ -102,7 +102,7 @@ private fun Progress(done: Int, total: Int) {
                     topLeft = androidx.compose.ui.geometry.Offset(stroke / 2, stroke / 2)
                 )
                 drawArc(
-                    brush = Brush.linearGradient(listOf(Tv.Accent, Tv.Accent2)),
+                    brush = Brush.linearGradient(listOf(Tv.Signal, Tv.Signal)),
                     startAngle = -90f, sweepAngle = 360f * fraction, useCenter = false,
                     style = Stroke(width = stroke, cap = StrokeCap.Round),
                     size = Size(size.width - stroke, size.height - stroke),

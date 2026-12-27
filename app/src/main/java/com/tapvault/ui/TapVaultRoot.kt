@@ -161,12 +161,12 @@ private fun NavItem(label: String, icon: ImageVector, selected: Boolean, onClick
     ) {
         Icon(
             icon, label,
-            tint = if (selected) Tv.Text else Tv.TextFaint,
+            tint = if (selected) Tv.Signal else Tv.TextFaint,
             modifier = Modifier.size(21.dp)
         )
         Text(
             label,
-            color = if (selected) Tv.Text else Tv.TextFaint,
+            color = if (selected) Tv.Signal else Tv.TextFaint,
             fontSize = 9.sp,
             fontWeight = FontWeight.SemiBold
         )
