@@ -110,6 +110,12 @@ fun EmulateScreen(vaultVm: VaultViewModel, onScan: () -> Unit = {}) {
             Broadcast(active = active, emulating = emulating)
         }
 
+        // Selected a card that has no NDEF data yet — offer a real re-scan.
+        if (active != null && active.dump.ndefHex == null) {
+            PrimaryButton("Re-scan this card", Icons.Filled.Refresh, Modifier.fillMaxWidth(), onScan)
+            Spacer(Modifier.height(14.dp))
+        }
+
         // --- Card selector --------------------------------------------------
         Text(
             "TAP A CARD TO EMULATE",
