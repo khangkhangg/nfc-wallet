@@ -18,6 +18,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Contactless
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.Icon
@@ -37,6 +39,7 @@ import com.tapvault.data.model.DumpKind
 import com.tapvault.nfc.EmulationState
 import com.tapvault.nfc.HexUtils
 import com.tapvault.ui.components.CapabilityBadge
+import com.tapvault.ui.components.GhostButton
 import com.tapvault.ui.components.GlassCard
 import com.tapvault.ui.components.GlassIconButton
 import com.tapvault.ui.components.NfcCardFace
@@ -62,6 +65,29 @@ fun DetailScreen(
         return
     }
 
+    DetailContent(
+        card = card,
+        onBack = onBack,
+        onToggleFavorite = { vaultVm.toggleFavorite(card) },
+        onDelete = { vaultVm.delete(card); onBack() },
+        onClone = onClone,
+        onEmulate = { startEmulation(card); onEmulate() }
+    )
+}
+
+/**
+ * Pure, ViewModel-free detail UI. Kept separate so it can be rendered in screenshot
+ * tests (Paparazzi) and previews without a live vault.
+ */
+@Composable
+fun DetailContent(
+    card: Card,
+    onBack: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    onDelete: () -> Unit,
+    onClone: () -> Unit,
+    onEmulate: () -> Unit
+) {
     Column(
         Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 18.dp)
             .verticalScroll(rememberScrollState())
@@ -70,10 +96,10 @@ fun DetailScreen(
             GlassIconButton(Icons.AutoMirrored.Filled.ArrowBack, "Back", onBack)
             Spacer(Modifier.weight(1f))
             GlassIconButton(
-                if (card.favorite) Icons.Filled.Star else Icons.Outlined.StarBorder, "Favorite"
-            ) { vaultVm.toggleFavorite(card) }
+                if (card.favorite) Icons.Filled.Star else Icons.Outlined.StarBorder, "Favorite", onToggleFavorite
+            )
             Spacer(Modifier.size(10.dp))
-            GlassIconButton(Icons.Filled.Delete, "Delete") { vaultVm.delete(card); onBack() }
+            GlassIconButton(Icons.Filled.Delete, "Delete", onDelete)
         }
 
         NfcCardFace(card = card)
@@ -88,20 +114,75 @@ fun DetailScreen(
         DumpPreview(card)
         Spacer(Modifier.height(16.dp))
 
+        BackupSection(card = card, onClone = onClone, onEmulate = onEmulate)
+        Spacer(Modifier.height(120.dp))
+    }
+}
+
+/**
+ * The "what can I do with this card" section. Always shows a clear, labelled block so
+ * the backup/clone action (or the honest reason there isn't one) is never hidden.
+ */
+@Composable
+private fun BackupSection(card: Card, onClone: () -> Unit, onEmulate: () -> Unit) {
+    Text("Back up this card", color = Tv.Text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+    Spacer(Modifier.height(4.dp))
+    Text(
         when (card.capability) {
-            CardCapability.PHONE_EMULATE -> PrimaryButton(
-                "Emulate on phone", Icons.Filled.Contactless, Modifier.fillMaxWidth()
-            ) { startEmulation(card); onEmulate() }
+            CardCapability.PHONE_EMULATE ->
+                "Carry a spare: write this card onto a blank NFC tag, or use your phone as the card."
+            CardCapability.CLONE_TO_TAG ->
+                "Write this card onto a blank 13.56 MHz tag you can carry as a spare."
+            CardCapability.READ_ONLY -> "This card can't be copied to a backup."
+        },
+        color = Tv.TextDim, fontSize = 12.sp
+    )
+    Spacer(Modifier.height(12.dp))
 
-            CardCapability.CLONE_TO_TAG -> PrimaryButton(
-                "Clone to blank tag", Icons.Filled.ContentCopy, Modifier.fillMaxWidth(), onClone
-            )
+    when (card.capability) {
+        // NDEF cards can be written to a blank NDEF tag AND emulated by the phone.
+        CardCapability.PHONE_EMULATE -> {
+            PrimaryButton("Write to a blank tag", Icons.Filled.ContentCopy, Modifier.fillMaxWidth(), onClone)
+            Spacer(Modifier.height(10.dp))
+            GhostButton("Emulate on phone", Icons.Filled.Contactless, Modifier.fillMaxWidth(), onEmulate)
+            Spacer(Modifier.height(10.dp))
+            UidCaveat()
+        }
 
-            CardCapability.READ_ONLY -> GlassCard(fill = Tv.Bad.copy(alpha = 0.12f), modifier = Modifier.fillMaxWidth()) {
-                Text(card.capability.blurb, color = Tv.TextDim, fontSize = 12.sp)
+        CardCapability.CLONE_TO_TAG -> {
+            PrimaryButton("Write to a blank tag", Icons.Filled.ContentCopy, Modifier.fillMaxWidth(), onClone)
+            Spacer(Modifier.height(10.dp))
+            UidCaveat()
+        }
+
+        CardCapability.READ_ONLY -> GlassCard(fill = Tv.Bad.copy(alpha = 0.12f), modifier = Modifier.fillMaxWidth()) {
+            Row(verticalAlignment = Alignment.Top) {
+                Icon(Icons.Filled.Lock, null, tint = Tv.Bad, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.size(10.dp))
+                Column {
+                    Text("Can't be backed up by a phone", color = Tv.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "This is an encrypted or protected card (e.g. DESFire, iCLASS, or a MIFARE Classic with unknown keys). Its secret keys never leave the card, so no phone can copy it to a blank tag. It's saved here for reference only.",
+                        color = Tv.TextDim, fontSize = 12.sp
+                    )
+                }
             }
         }
-        Spacer(Modifier.height(120.dp))
+    }
+}
+
+/** Honest note: a copied tag gets a new UID, so UID-gated doors won't open from it. */
+@Composable
+private fun UidCaveat() {
+    Row(verticalAlignment = Alignment.Top) {
+        Icon(Icons.Filled.Info, null, tint = Tv.TextFaint, modifier = Modifier.size(14.dp))
+        Spacer(Modifier.size(8.dp))
+        Text(
+            "A copied tag has its own ID. It works where the reader checks the card's stored data, " +
+                "but not where the door checks the card's fixed ID (UID) — a copy can't change its ID.",
+            color = Tv.TextFaint, fontSize = 11.sp
+        )
     }
 }
 

@@ -44,9 +44,16 @@ object NfcReader {
             ndef?.connect(); ndef?.ndefMessage
         }.getOrNull()
         runCatching { ndef?.close() }
+        // An NDEF-capable tag with no message (blank/freshly-formatted) is still a valid,
+        // HCE-emulatable NDEF card — serve an empty NDEF message rather than storing null,
+        // which would wrongly flag the card as "needs re-scan".
         val hex = msg?.toByteArray()?.let { HexUtils.toHex(it) }
+            ?: HexUtils.toHex(EMPTY_NDEF_MESSAGE)
         return CardDump(kind = DumpKind.NDEF, techList = techs, ndefHex = hex)
     }
+
+    /** A single empty NDEF record (TNF_EMPTY): MB|ME|SR flags, 0-length type, 0-length payload. */
+    private val EMPTY_NDEF_MESSAGE = byteArrayOf(0xD0.toByte(), 0x00, 0x00)
 
     private fun ndefLabel(sak: String?): String = when (sak) {
         "00" -> "NTAG / Ultralight (NDEF)"
