@@ -73,6 +73,7 @@ dependencies {
     // Security: hardware-backed key for the vault passphrase + biometric unlock
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
     implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.fragment:fragment-ktx:1.8.3") // FragmentActivity for BiometricPrompt
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

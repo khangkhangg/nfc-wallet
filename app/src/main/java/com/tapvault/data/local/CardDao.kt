@@ -16,6 +16,9 @@ interface CardDao {
     @Query("SELECT * FROM cards WHERE id = :id")
     suspend fun getById(id: Long): CardEntity?
 
+    @Query("SELECT * FROM cards ORDER BY createdAt DESC")
+    suspend fun getAll(): List<CardEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(card: CardEntity): Long
 

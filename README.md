@@ -105,8 +105,8 @@ app/src/main/java/com/tapvault/
 **Phase 6 — Security & polish**
 - [x] AES-256 at rest (SQLCipher) + hardware-backed key
 - [x] Empty / NFC-off / error states
-- [ ] Biometric lock (toggle present; wiring TODO)
-- [ ] Encrypted `.vault` export / import (button present; wiring TODO)
+- [x] Biometric lock (BiometricPrompt gate, re-locks on background)
+- [x] Encrypted `.vault` export / import (password-based AES-256-GCM, PBKDF2)
 - [ ] Verify-after-write read-back diff (write verified by tag ACK today)
 
 ---
