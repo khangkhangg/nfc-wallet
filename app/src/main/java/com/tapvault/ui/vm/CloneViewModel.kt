@@ -16,7 +16,7 @@ import kotlinx.coroutines.withContext
 sealed interface CloneState {
     data object WaitingForTag : CloneState
     data class Writing(val done: Int, val total: Int) : CloneState
-    data object Success : CloneState
+    data class Success(val message: String) : CloneState
     data class Error(val message: String) : CloneState
 }
 
@@ -25,11 +25,15 @@ class CloneViewModel(app: Application) : AndroidViewModel(app) {
     val state: StateFlow<CloneState> = _state.asStateFlow()
 
     private var dump: CardDump? = null
+    private var cloneUid: Boolean = false
 
     fun arm(dump: CardDump) {
         this.dump = dump
         _state.value = CloneState.WaitingForTag
     }
+
+    /** Whether to also clone the UID (block 0) — needs a magic target tag. */
+    fun setCloneUid(value: Boolean) { cloneUid = value }
 
     fun onTag(tag: Tag) {
         val d = dump ?: return
@@ -37,12 +41,12 @@ class CloneViewModel(app: Application) : AndroidViewModel(app) {
         _state.value = CloneState.Writing(0, 1)
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
-                TagWriter.write(tag, d) { done, total ->
+                TagWriter.write(tag, d, cloneUid) { done, total ->
                     _state.value = CloneState.Writing(done, total)
                 }
             }
             _state.value = when (result) {
-                is TagWriter.WriteResult.Success -> CloneState.Success
+                is TagWriter.WriteResult.Success -> CloneState.Success(result.message)
                 is TagWriter.WriteResult.Error -> CloneState.Error(result.message)
             }
         }

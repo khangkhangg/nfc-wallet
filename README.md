@@ -12,9 +12,10 @@ labelled by what's possible. On-device, encrypted, no cloud.
 |---|---|---|
 | Read 13.56 MHz (MIFARE, NTAG, DESFire UID/NDEF) | ✅ | Standard Android NFC |
 | Read MIFARE Classic sectors | ⚠️ with known/default keys | Unknown custom keys need a Proxmark3 |
-| Clone to a blank/magic 13.56 MHz tag | ✅ | Writes data blocks / NDEF |
-| Emulate an **NDEF Type-4** card (HCE) | ✅ | `HceService` answers the reader |
-| Emulate a card's **UID** | ❌ | Android HCE can't set the UID → most door systems won't open |
+| Clone to a blank/magic 13.56 MHz tag | ✅ | Writes data blocks / NDEF, **verified after write** |
+| Clone a MIFARE **UID** (block 0) | ✅ on magic tags | Gen1a backdoor or Gen2/CUID direct write; normal tags' UID is locked |
+| Emulate an **NDEF Type-4** card (HCE) | ⚠️ Type-4 only | `HceService` answers Type-4 NDEF readers; **can't** present as a Type-2 NTAG or set the UID |
+| Emulate a card's **UID** | ❌ | Android HCE can't set the UID → most door systems won't open (clone to a magic tag instead) |
 | Read **125 kHz** fobs (HID Prox, EM4100) | ❌ | Phones have no LF radio |
 | Add to Google/Samsung Wallet | ❌ | Closed secure element |
 
@@ -104,7 +105,8 @@ app/src/main/java/com/tapvault/
 - [x] Empty / NFC-off / error states
 - [x] Biometric lock (BiometricPrompt gate, re-locks on background)
 - [x] Encrypted `.vault` export / import (password-based AES-256-GCM, PBKDF2)
-- [ ] Verify-after-write read-back diff (write verified by tag ACK today)
+- [x] Verify-after-write read-back diff (re-reads blocks / NDEF, reports `verified X/Y`)
+- [x] UID / block-0 cloning for magic MIFARE tags (Gen1a + Gen2/CUID)
 
 ---
 
